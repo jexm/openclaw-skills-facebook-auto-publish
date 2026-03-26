@@ -1,0 +1,65 @@
+{
+  "name": "facebook-auto-publish",
+  "displayName": "Facebook Auto Publish",
+  "description": "Automate Facebook Page content publishing: text posts, photos, videos, and scheduled posts via the Graph API.",
+  "version": "1.0.0",
+  "author": "jexm",
+  "vendor": "Meta",
+  "emoji": "📘",
+  "tagline": "Publish, schedule, and manage Facebook Page posts from chat.",
+  "category": "marketing",
+  "keywords": ["facebook", "social-media", "publish", "schedule", "graph-api", "automation"],
+  "commands": [
+    {
+      "name": "publish-post",
+      "description": "Publish a text post to a Facebook Page",
+      "parameters": [
+        { "name": "message", "type": "string", "required": true, "description": "The post content" },
+        { "name": "link", "type": "string", "required": false, "description": "Optional link to attach" }
+      ]
+    },
+    {
+      "name": "publish-photo",
+      "description": "Publish a photo post to a Facebook Page",
+      "parameters": [
+        { "name": "url", "type": "string", "required": false, "description": "Public URL of the image" },
+        { "name": "file", "type": "string", "required": false, "description": "Local file path of the image" },
+        { "name": "caption", "type": "string", "required": false, "description": "Photo caption" }
+      ]
+    },
+    {
+      "name": "publish-video",
+      "description": "Publish a video to a Facebook Page",
+      "parameters": [
+        { "name": "url", "type": "string", "required": true, "description": "Public URL of the video" },
+        { "name": "title", "type": "string", "required": false, "description": "Video title" },
+        { "name": "description", "type": "string", "required": false, "description": "Video description" }
+      ]
+    },
+    {
+      "name": "schedule-post",
+      "description": "Schedule a post for future publishing",
+      "parameters": [
+        { "name": "message", "type": "string", "required": true, "description": "Post content" },
+        { "name": "time", "type": "string", "required": true, "description": "ISO 8601 scheduled time" }
+      ]
+    },
+    {
+      "name": "get-pages",
+      "description": "List Facebook Pages the user manages",
+      "parameters": []
+    },
+    {
+      "name": "get-posts",
+      "description": "Get recent posts from the page",
+      "parameters": [
+        { "name": "limit", "type": "number", "required": false, "description": "Number of posts (default: 10)" }
+      ]
+    }
+  ],
+  "config": {
+    "pageId": { "type": "string", "required": true, "description": "Your Facebook Page ID" },
+    "pageAccessToken": { "type": "string", "required": true, "description": "Page Access Token with pages_manage_posts permission" },
+    "apiVersion": { "type": "string", "required": false, "description": "Facebook Graph API version (default: v25.0)", "default": "v25.0" }
+  }
+}
